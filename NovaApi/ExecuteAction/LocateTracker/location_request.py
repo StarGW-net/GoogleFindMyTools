@@ -19,6 +19,7 @@ from example_data_provider import get_example_data
 def create_location_request(canonic_device_id, fcm_registration_id, request_uuid):
 
     action_request = create_action_request(canonic_device_id, fcm_registration_id, request_uuid=request_uuid)
+    action_request.requestMetadata.type = DeviceUpdate_pb2.DeviceType.ANDROID_DEVICE
 
     # Random values, can be arbitrary
     action_request.action.locateTracker.lastHighTrafficEnablingTime.seconds = 1732120060

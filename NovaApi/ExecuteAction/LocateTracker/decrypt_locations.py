@@ -72,6 +72,7 @@ def decrypt_location_response_locations(device_update_protobuf):
     device_registration = device_update_protobuf.deviceMetadata.information.deviceRegistration
 
     identity_key = retrieve_identity_key(device_registration)
+    print(f"Identity key: {identity_key.hex()}")
     locations_proto = device_update_protobuf.deviceMetadata.information.locationInformation.reports.recentLocationAndNetworkLocations
     is_mcu = is_mcu_tracker(device_registration)
 
@@ -106,6 +107,7 @@ def decrypt_location_response_locations(device_update_protobuf):
 
             encrypted_location = loc.geoLocation.encryptedReport.encryptedLocation
             public_key_random = loc.geoLocation.encryptedReport.publicKeyRandom
+            print(f"CLOCK OFFSET: {loc.geoLocation.deviceTimeOffset - int(time.seconds)}")
 
             if public_key_random == b"":  # Own Report
                 identity_key_hash = hashlib.sha256(identity_key).digest()
